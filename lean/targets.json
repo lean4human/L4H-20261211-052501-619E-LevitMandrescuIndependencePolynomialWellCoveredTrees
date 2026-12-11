@@ -26,14 +26,14 @@
       },
       "source": {
         "authors": [
-          "V. E. Levit",
-          "E. Mandrescu"
+          "Vadim E. Levit",
+          "Eugen Mandrescu"
         ],
-        "locator": "Beaton and Cameron, On the largest real root of the independence polynomial of a unicyclic graph, arXiv version two, Conjecture Four dot Three on page twenty. The definitions appear on pages two and seven. The counterexample and its extension appear on pages twenty and twenty-one.",
+        "locator": "Section Three, Conjecture Three dot Three, printed and PDF page fifteen. Definitions are on page two.",
         "path": "README.md",
-        "prior_credit": "Levit and Mandrescu proposed the conjecture, as explicitly attributed in the fixed Beaton and Cameron paper. Its references sixteen and seventeen list their works from 2005 and 2008. Beaton and Cameron exhibit a ten-vertex counterexample and an infinite counterexample family in Figure Fifteen and Theorem Four dot Four. The earliest precise statement and its date in the original works have not been independently verified.",
-        "revision": "8afbf9a41f6161db6e6d4259f5e55522654270a0",
-        "sha256": "3eae892cd0c6d22c534ac92c2a0ee333c6bf86c323bfc9f411712122f3208a6a"
+        "prior_credit": "Vadim E. Levit and Eugen Mandrescu proposed the conjecture in their first arXiv version in 2003. Iain Beaton and Ben Cameron gave a ten-vertex counterexample in Figure Fifteen of their second arXiv version in 2022 and an infinite family in Theorem Four dot Four and the paragraph that follows.",
+        "revision": "4e4b634c1d4aa62c33135138cfe61281739b0eee",
+        "sha256": "b8a63a76714eb012e1fadfb169de6ca3df296a14d7cb14d77fa279a265b10315"
       },
       "state": "preparing",
       "target_digest": "73a66273f67b2fa0caa9d939137d57b21f770f825f042f67db6239805bffd56a"
