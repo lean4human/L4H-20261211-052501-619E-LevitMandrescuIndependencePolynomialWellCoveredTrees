@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both binders admit order zero at the type level. The connected and tree hypotheses require nonempty vertex types.",
+      "clause": "finite-graphs",
+      "conclusion": "The same first graph is required to be a tree and well-covered, with all graph properties invariant under relabeling.",
+      "definitions": "A finite vertex set admits a relabeling by the finite initial segment of the same cardinality. SimpleGraph supplies symmetry and excludes loops.",
+      "dependencies": "The encoding uses Mathlib finite index types and the undirected simple graph structure, with independence invariant under graph isomorphism.",
+      "hypotheses": "The two vertex counts are bound independently. Connectedness of the first graph and the tree and well-covered conditions on the second occur as hypotheses.",
+      "nonvacuity": "Two copies of the one-vertex graph meet the domain restrictions and can have identical coefficient sequences.",
+      "quantifiers": "The proposition quantifies universally over two natural vertex counts and over both graphs on the corresponding finite vertex sets.",
+      "scope_and_credit": "The 2003 original specifies finite undirected loopless graphs without parallel edges on page two. The introductory convention on page two of the 2022 paper agrees with it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set and every singleton are independent. The same two-member test handles an arbitrary set without a size restriction.",
+      "clause": "independent-set",
+      "conclusion": "Exactly the sets with no adjacent pair qualify as independent, which is the predicate used in both later graph constructions.",
+      "definitions": "Independence is the absence of adjacency within the vertex set. Testing a vertex against itself is harmless because SimpleGraph has no loops.",
+      "dependencies": "The predicate uses finite-set membership and the adjacency relation of the given SimpleGraph.",
+      "hypotheses": "The only inputs to this local test are the graph and the candidate set of its vertices. No maximality or cardinality requirement enters.",
+      "nonvacuity": "In a simple graph an edge supplies a two-element set that fails the test, while either of its singleton subsets satisfies it.",
+      "quantifiers": "For any graph and any candidate finite vertex set, the test ranges over every two members of that set.",
+      "scope_and_credit": "The 2003 introduction defines a stable set as a set of pairwise nonadjacent vertices. The 2022 introduction uses the name independent set for the same notion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Allowing a superset equal to the candidate preserves maximality. In an empty graph domain the empty set is the sole maximal independent set.",
+      "clause": "maximal-independent-set",
+      "conclusion": "A candidate satisfies the predicate precisely when it is independent and has no proper independent superset.",
+      "definitions": "The candidate must first be independent. Every independent superset must then equal the candidate, which expresses inclusion maximality.",
+      "dependencies": "The test uses the local independence predicate together with finite-set inclusion and equality.",
+      "hypotheses": "The equality requirement applies to an independent superset of the candidate. No hypothesis about a globally greatest cardinality enters.",
+      "nonvacuity": "Each finite graph has an inclusion-maximal independent set because the family of independent sets is finite and contains the empty set.",
+      "quantifiers": "The maximality test examines every finite vertex set containing the independent candidate set.",
+      "scope_and_credit": "Page two of the 2003 original distinguishes maximum stable sets from the maximal stable sets used in its definition of well-coveredness. Lean expresses inclusion maximality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On a single vertex the singleton is the unique maximal independent set. The definition has no even-order restriction.",
+      "clause": "well-covered",
+      "conclusion": "The predicate holds exactly when all maximal independent sets have the same size, so it applies equally to the reference tree and the comparison graph.",
+      "definitions": "The common-size requirement is expressed by equality of the cardinalities of any pair passing the preceding maximality test.",
+      "dependencies": "The construction relies on the local maximal independent set predicate and Mathlib cardinality for finite sets.",
+      "hypotheses": "Both sets must pass inclusion maximality in that graph before the cardinality comparison is required.",
+      "nonvacuity": "Finite graphs have maximal independent sets. The endpoints and the middle vertex of a three-vertex path give maximal sets of sizes two and one.",
+      "quantifiers": "The predicate compares every pair of maximal independent sets in the same graph.",
+      "scope_and_credit": "The original page two and the 2022 page seven define well-coveredness by equal sizes of all maximal stable or independent sets. The corona characterization used for the later counterexample applies to trees with at least two vertices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty vertex type cannot meet the relevant connectedness or tree condition. The single-vertex graph is connected and acyclic.",
+      "clause": "connected-and-tree",
+      "conclusion": "The conclusion uses the same Mathlib tree predicate for the first graph, together with its separately expressed well-coveredness.",
+      "definitions": "Mathlib connectedness requires a nonempty vertex type with paths between vertices. Its tree predicate combines connectedness with acyclicity.",
+      "dependencies": "Tree and connectedness are Mathlib simple graph predicates. The target supplies its own definition of well-coveredness.",
+      "hypotheses": "The first graph is assumed connected. The second graph is assumed a tree and well-covered before coefficient equality is considered.",
+      "nonvacuity": "Taking both graphs to be the single-vertex tree satisfies the stated graph hypotheses.",
+      "quantifiers": "The connectivity condition applies to every first graph under consideration, and the tree condition applies to every second graph.",
+      "scope_and_credit": "The two graph roles are stated in Conjecture Three dot Three in the original. The original introduction defines a tree as acyclic and connected.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set contributes one to the constant coefficient. Above the vertex count all coefficients vanish, and above the independence number they already vanish.",
+      "clause": "polynomial-identity",
+      "conclusion": "Equality at every coefficient is exactly formal polynomial identity and is the last premise of the implication.",
+      "definitions": "Filtering the powerset of vertices for independence and the prescribed cardinality counts each qualifying set once and gives the coefficient at that index.",
+      "dependencies": "The definition uses the vertex universe, its finite powerset, a filter, cardinality and classical decidability.",
+      "hypotheses": "The two graphs are assumed to have identical coefficients everywhere. Reversing the sides of the displayed polynomial equality preserves the hypothesis.",
+      "nonvacuity": "Two copies of any nonempty tree meet coefficient equality. The first coefficient of positive degree counts vertices and the second counts nonadjacent pairs, so equality forces the same number of vertices and edges.",
+      "quantifiers": "For each finite graph the coefficient function takes a natural index, and the equality hypothesis ranges over all natural indices for the two graphs.",
+      "scope_and_credit": "The original page two uses the independence number as the upper bound of the independence polynomial. The manuscript upper bound is the vertex count and every added term has coefficient zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No minimum order beyond nonemptiness is imposed. Coefficients above either vertex bound still have their standard zero value.",
+      "clause": "universal-implication",
+      "conclusion": "The positive conjecture requires the comparison graph to be a tree and well-covered. Equal vertex and edge counts together with connectedness force the tree property. Figure Fifteen refutes the conjunction by failing well-coveredness.",
+      "definitions": "The output combines the tree predicate with well-coveredness, whose meaning comes from the cardinalities of inclusion-maximal independent sets.",
+      "dependencies": "The final conjunction depends on Mathlib connectivity and trees and on the local well-coveredness and coefficient definitions.",
+      "hypotheses": "The premises are exactly connectedness of the first graph, tree and well-covered properties of the second graph, and equality of their independence polynomials.",
+      "nonvacuity": "The two identical one-vertex trees give satisfiable premises. The ten-vertex pair in Figure Fifteen gives satisfiable premises and fails well-coveredness on the comparison side.",
+      "quantifiers": "The final implication holds universally over both finite labeled graphs and requires equality for every nonnegative coefficient index.",
+      "scope_and_credit": "Levit and Mandrescu pose the full implication in 2003. Beaton and Cameron restate it and give the ten-vertex counterexample in 2022.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e5b8bead79d765ee93e3801f873bf54e445de2a03e809117437e9f1e2bf7c9dc",
+  "repository": "lean4human/L4H-20261211-052501-619E-LevitMandrescuIndependencePolynomialWellCoveredTrees",
+  "reviewer_operation": "site-review-u1ekETzBiuPj53GsrRsyAoqQQpIuZdQQNhdiCubYK90",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture Three dot Three in the 2003 original gives the complete positive implication reproduced by the frozen statement. The original introduction defines the graph class, independent sets, trees, well-coveredness and the independence polynomial. The audited clauses cover both universally quantified graph roles, inclusion maximality, coefficient equality at all natural indices and both predicates in the conclusion. The 2022 restatement preserves these conditions. Figure Fifteen gives a complete written counterexample by failing well-coveredness of the comparison graph.",
+  "source_digest": "b8a63a76714eb012e1fadfb169de6ca3df296a14d7cb14d77fa279a265b10315",
+  "target_id": "proposition"
+}
