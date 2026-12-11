@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be any finite connected simple undirected graph and let $T$ be any finite well-covered tree.",
+      "id": "finite-graphs",
+      "lean_fragment": "∀ (m n : ℕ) (G : SimpleGraph (Fin m)) (T : SimpleGraph (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A vertex set is independent if no two of its vertices are adjacent.",
+      "id": "independent-set",
+      "lean_fragment": "∀ v ∈ S, ∀ w ∈ S, ¬ H.Adj v w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An independent set is maximal if it is maximal under inclusion.",
+      "id": "maximal-independent-set",
+      "lean_fragment": "independent k H S ∧\n        ∀ U : Finset (Fin k), S ⊆ U → independent k H U → U = S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A graph is well-covered if all its maximal independent sets have the same cardinality.",
+      "id": "well-covered",
+      "lean_fragment": "∀ S U : Finset (Fin k),\n        maximalIndependent k H S → maximalIndependent k H U → S.card = U.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A tree is a connected acyclic graph, and connected graphs are nonempty.",
+      "id": "connected-and-tree",
+      "lean_fragment": "G.Connected → T.IsTree → wellCovered n T →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any graph $H$, let $i_k(H)$ denote the number of independent vertex sets having exactly $k$ vertices. Its independence polynomial is $I(H,x)=\\sum_{k=0}^{|V(H)|} i_k(H)x^k$. The equality in the hypothesis is coefficientwise equality for every nonnegative integer $k$, including the constant term.",
+      "id": "polynomial-identity",
+      "lean_fragment": "let coefficient (k : ℕ) (H : SimpleGraph (Fin k)) (j : ℕ) : ℕ :=\n      (((Finset.univ : Finset (Fin k)).powerset).filter\n        (fun S => independent k H S ∧ S.card = j)).card\n    ∀ (m n : ℕ) (G : SimpleGraph (Fin m)) (T : SimpleGraph (Fin n)),\n      G.Connected → T.IsTree → wellCovered n T →\n      (∀ j : ℕ, coefficient m G j = coefficient n T j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose that $I(T,x)=I(G,x)$ as polynomials. Is $G$ necessarily a well-covered tree? The conjecture asserts that it is.",
+      "id": "universal-implication",
+      "lean_fragment": "G.Connected → T.IsTree → wellCovered n T →\n      (∀ j : ℕ, coefficient m G j = coefficient n T j) →\n      G.IsTree ∧ wellCovered m G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4e4b634c1d4aa62c33135138cfe61281739b0eee",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement compares independent-set counts of every size. It assumes the comparison graph is connected and the reference graph is a well-covered tree. Its conclusion requires the comparison graph to be a well-covered tree.",
+      "credit": "Vadim E. Levit and Eugen Mandrescu posed the conjecture on page fifteen of the first arXiv version of their paper in 2003. Iain Beaton and Ben Cameron disproved it in the second arXiv version of their paper in 2022. Their Figure Fifteen gives a ten-vertex counterexample, and Theorem Four dot Four and the following paragraph give an infinite family.",
+      "motivation": "The counts of independent singletons and pairs determine vertex and edge counts. Among connected graphs sharing the independence polynomial of a tree, the conjecture asks whether the polynomial also determines well-coveredness.",
+      "statement": "Let $G$ be any finite connected simple undirected graph and let $T$ be any finite well-covered tree. Suppose that $I(T,x)=I(G,x)$ as polynomials. Is $G$ necessarily a well-covered tree? The conjecture asserts that it is.",
+      "title": "Levit–Mandrescu conjecture on recognizing well-covered trees by their independence polynomials"
+    },
+    "zh": {
+      "contribution": "形式化陈述逐一比较各种大小的独立集计数。假设比较图连通且参考图为良覆盖树，结论要求比较图同时为树且良覆盖。",
+      "credit": "Vadim E. Levit 与 Eugen Mandrescu 在二〇〇三年发布的论文 arXiv 第一版第十五页提出猜想。Iain Beaton 与 Ben Cameron 在二〇二二年论文 arXiv 第二版中否证了猜想。图十五给出十顶点反例，定理四点四及其后段落给出无限反例族。",
+      "motivation": "独立单点与独立顶点对的计数决定顶点数和边数。在与树具有相同独立多项式的连通图中，猜想进一步询问该多项式能否确定良覆盖性。",
+      "statement": "设 $G$ 是任意有限连通无向简单图，$T$ 是任意有限良覆盖树。若 $I(T,x)=I(G,x)$ 作为多项式恒等，$G$ 是否必为良覆盖树？该猜想断言必然如此。",
+      "title": "Levit–Mandrescu 关于利用独立多项式识别良覆盖树的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-052501-619E-LevitMandrescuIndependencePolynomialWellCoveredTrees",
+  "review_scope": {
+    "boundary_cases": "Connectedness excludes empty graphs and permits one vertex. The constant coefficient is one and coefficients above the independence number are zero, so summing through the vertex count preserves the polynomial.",
+    "correspondence": {
+      "conclusion": "The conjecture asserts that the comparison graph is both a tree and well-covered. The original discussion on page fourteen explains how the tree property follows from the hypotheses, and the Lean conclusion retains both properties.",
+      "correspondence": "The finite graph types range over all finite simple graphs up to relabeling. Filtering the powerset gives the ordinary independence coefficients, and the last Lean line combines the two graph properties asserted in the conclusion.",
+      "definitions": "The original introduction specifies finite undirected simple graphs, defines stable sets by pairwise nonadjacency and defines well-coveredness by the common cardinality of all maximal stable sets. A tree is a connected acyclic graph.",
+      "hypotheses": "The first graph is connected. The second graph is a well-covered tree. The coefficients of their independence polynomials are equal at every nonnegative index.",
+      "reviewer": "site-review-u1ekETzBiuPj53GsrRsyAoqQQpIuZdQQNhdiCubYK90",
+      "scope": "The frozen target is the full original conjecture. Figure Fifteen in the 2022 paper gives a complete written disproof by a pair of independence-equivalent trees for which only the reference tree is well-covered.",
+      "source_statement": "Levit and Mandrescu pose Conjecture Three dot Three on page fifteen of their first arXiv version dated 15 May 2003. It states that a connected graph with the same independence polynomial as a well-covered tree is itself a well-covered tree. Beaton and Cameron restate the same implication as Conjecture Four dot Three in 2022."
+    },
+    "dependencies": "The Lean statement imports Mathlib for finite sets, their powersets and simple graph predicates. It defines independence, maximality, well-coveredness and the coefficient count within the target.",
+    "domains": "Both graphs are finite, simple and undirected, with independent natural vertex counts. The coefficient index ranges over all nonnegative integers.",
+    "nonvacuity": "Taking the single-vertex tree for both graphs satisfies every premise. Figure Fifteen gives a ten-vertex comparison graph satisfying the premises but failing well-coveredness.",
+    "preparer": "site-publication-4e4b634c1d4aa62c33135138cfe61281739b0eee",
+    "reviewer": "site-review-u1ekETzBiuPj53GsrRsyAoqQQpIuZdQQNhdiCubYK90",
+    "source_sha256": "b8a63a76714eb012e1fadfb169de6ca3df296a14d7cb14d77fa279a265b10315",
+    "target_digest": "73a66273f67b2fa0caa9d939137d57b21f770f825f042f67db6239805bffd56a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vadim E. Levit",
+      "Eugen Mandrescu"
+    ],
+    "locator": "Section Three, Conjecture Three dot Three, printed and PDF page fifteen. Definitions are on page two.",
+    "path": "README.md",
+    "prior_credit": "Vadim E. Levit and Eugen Mandrescu proposed the conjecture in their first arXiv version in 2003. Iain Beaton and Ben Cameron gave a ten-vertex counterexample in Figure Fifteen of their second arXiv version in 2022 and an infinite family in Theorem Four dot Four and the paragraph that follows.",
+    "revision": "4e4b634c1d4aa62c33135138cfe61281739b0eee",
+    "sha256": "b8a63a76714eb012e1fadfb169de6ca3df296a14d7cb14d77fa279a265b10315"
+  },
+  "source_digest": "b8a63a76714eb012e1fadfb169de6ca3df296a14d7cb14d77fa279a265b10315",
+  "sources": {
+    "README.md": {
+      "sha256": "b8a63a76714eb012e1fadfb169de6ca3df296a14d7cb14d77fa279a265b10315"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    let independent (k : ℕ) (H : SimpleGraph (Fin k)) (S : Finset (Fin k)) : Prop :=\n      ∀ v ∈ S, ∀ w ∈ S, ¬ H.Adj v w\n    let maximalIndependent (k : ℕ) (H : SimpleGraph (Fin k)) (S : Finset (Fin k)) : Prop :=\n      independent k H S ∧\n        ∀ U : Finset (Fin k), S ⊆ U → independent k H U → U = S\n    let wellCovered (k : ℕ) (H : SimpleGraph (Fin k)) : Prop :=\n      ∀ S U : Finset (Fin k),\n        maximalIndependent k H S → maximalIndependent k H U → S.card = U.card\n    let coefficient (k : ℕ) (H : SimpleGraph (Fin k)) (j : ℕ) : ℕ :=\n      (((Finset.univ : Finset (Fin k)).powerset).filter\n        (fun S => independent k H S ∧ S.card = j)).card\n    ∀ (m n : ℕ) (G : SimpleGraph (Fin m)) (T : SimpleGraph (Fin n)),\n      G.Connected → T.IsTree → wellCovered n T →\n      (∀ j : ℕ, coefficient m G j = coefficient n T j) →\n      G.IsTree ∧ wellCovered m G\n",
+    "state": "preparing",
+    "target_digest": "73a66273f67b2fa0caa9d939137d57b21f770f825f042f67db6239805bffd56a"
+  },
+  "target_id": "proposition"
+}
