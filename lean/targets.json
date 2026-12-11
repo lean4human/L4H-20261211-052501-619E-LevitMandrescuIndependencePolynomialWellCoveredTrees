@@ -24,6 +24,30 @@
           "value": "本猜想检验良覆盖树的独立多项式是否足以在连通图中确定良覆盖性与树结构。论文的反例说明，即使把比较限制在树类内，独立多项式也不足以确定良覆盖性。"
         }
       },
+      "review": {
+        "boundary_cases": "Connectedness excludes empty graphs and permits one vertex. The constant coefficient is one and coefficients above the independence number are zero, so summing through the vertex count preserves the polynomial.",
+        "correspondence": {
+          "conclusion": "The conjecture asserts that the comparison graph is both a tree and well-covered. The original discussion on page fourteen explains how the tree property follows from the hypotheses, and the Lean conclusion retains both properties.",
+          "correspondence": "The finite graph types range over all finite simple graphs up to relabeling. Filtering the powerset gives the ordinary independence coefficients, and the last Lean line combines the two graph properties asserted in the conclusion.",
+          "definitions": "The original introduction specifies finite undirected simple graphs, defines stable sets by pairwise nonadjacency and defines well-coveredness by the common cardinality of all maximal stable sets. A tree is a connected acyclic graph.",
+          "hypotheses": "The first graph is connected. The second graph is a well-covered tree. The coefficients of their independence polynomials are equal at every nonnegative index.",
+          "reviewer": "site-review-u1ekETzBiuPj53GsrRsyAoqQQpIuZdQQNhdiCubYK90",
+          "scope": "The frozen target is the full original conjecture. Figure Fifteen in the 2022 paper gives a complete written disproof by a pair of independence-equivalent trees for which only the reference tree is well-covered.",
+          "source_statement": "Levit and Mandrescu pose Conjecture Three dot Three on page fifteen of their first arXiv version dated 15 May 2003. It states that a connected graph with the same independence polynomial as a well-covered tree is itself a well-covered tree. Beaton and Cameron restate the same implication as Conjecture Four dot Three in 2022."
+        },
+        "dependencies": "The Lean statement imports Mathlib for finite sets, their powersets and simple graph predicates. It defines independence, maximality, well-coveredness and the coefficient count within the target.",
+        "domains": "Both graphs are finite, simple and undirected, with independent natural vertex counts. The coefficient index ranges over all nonnegative integers.",
+        "evidence": {
+          "audit_sha256": "32b39a881a0168a6c75ff7aab4f0ee2699898a94988ac1b2e0d47866b5eae5c8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e5b8bead79d765ee93e3801f873bf54e445de2a03e809117437e9f1e2bf7c9dc"
+        },
+        "nonvacuity": "Taking the single-vertex tree for both graphs satisfies every premise. Figure Fifteen gives a ten-vertex comparison graph satisfying the premises but failing well-coveredness.",
+        "preparer": "site-publication-4e4b634c1d4aa62c33135138cfe61281739b0eee",
+        "reviewer": "site-review-u1ekETzBiuPj53GsrRsyAoqQQpIuZdQQNhdiCubYK90",
+        "source_sha256": "b8a63a76714eb012e1fadfb169de6ca3df296a14d7cb14d77fa279a265b10315",
+        "target_digest": "73a66273f67b2fa0caa9d939137d57b21f770f825f042f67db6239805bffd56a"
+      },
       "source": {
         "authors": [
           "Vadim E. Levit",
@@ -35,7 +59,7 @@
         "revision": "4e4b634c1d4aa62c33135138cfe61281739b0eee",
         "sha256": "b8a63a76714eb012e1fadfb169de6ca3df296a14d7cb14d77fa279a265b10315"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "73a66273f67b2fa0caa9d939137d57b21f770f825f042f67db6239805bffd56a"
     }
   }
