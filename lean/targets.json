@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-052501-619E-LevitMandrescuIndependencePolynomialWellCoveredTrees",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be any finite connected simple undirected graph and let $T$ be any finite well-covered tree. Suppose that $I(T,x)=I(G,x)$ as polynomials. Is $G$ necessarily a well-covered tree? The conjecture asserts that it is.",
+          "title": "Levit–Mandrescu conjecture on recognizing well-covered trees by their independence polynomials",
+          "value": "This conjecture tests whether the independence polynomial of a well-covered tree determines well-coveredness and the tree property among connected graphs. The published counterexamples show that well-coveredness cannot be recovered from this polynomial even within the class of trees."
+        },
+        "zh": {
+          "statement": "设 $G$ 是任意有限连通无向简单图，$T$ 是任意有限良覆盖树。若 $I(T,x)=I(G,x)$ 作为多项式恒等，$G$ 是否必为良覆盖树？该猜想断言必然如此。",
+          "title": "Levit–Mandrescu 关于利用独立多项式识别良覆盖树的猜想",
+          "value": "本猜想检验良覆盖树的独立多项式是否足以在连通图中确定良覆盖性与树结构。论文的反例说明，即使把比较限制在树类内，独立多项式也不足以确定良覆盖性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "V. E. Levit",
+          "E. Mandrescu"
+        ],
+        "locator": "Beaton and Cameron, On the largest real root of the independence polynomial of a unicyclic graph, arXiv version two, Conjecture Four dot Three on page twenty. The definitions appear on pages two and seven. The counterexample and its extension appear on pages twenty and twenty-one.",
+        "path": "README.md",
+        "prior_credit": "Levit and Mandrescu proposed the conjecture, as explicitly attributed in the fixed Beaton and Cameron paper. Its references sixteen and seventeen list their works from 2005 and 2008. Beaton and Cameron exhibit a ten-vertex counterexample and an infinite counterexample family in Figure Fifteen and Theorem Four dot Four. The earliest precise statement and its date in the original works have not been independently verified.",
+        "revision": "8afbf9a41f6161db6e6d4259f5e55522654270a0",
+        "sha256": "3eae892cd0c6d22c534ac92c2a0ee333c6bf86c323bfc9f411712122f3208a6a"
+      },
+      "state": "preparing",
+      "target_digest": "73a66273f67b2fa0caa9d939137d57b21f770f825f042f67db6239805bffd56a"
+    }
+  }
 }
