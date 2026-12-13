@@ -12,7 +12,6 @@ private theorem count_eq (es : List (V × V)) (j : ℕ) :
   ext S
   simp only [Finset.mem_filter] <;> rfl
 
-attribute [local irreducible] Coeff
 
 private theorem polynomial_eq (j : ℕ) :
     targetCoeff 10 (graph edgesG) j = targetCoeff 10 (graph edgesT) j := by
